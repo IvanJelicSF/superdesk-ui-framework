@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export class StrechBar extends React.PureComponent {
+export class StrechBar extends React.PureComponent<{children?: React.ReactNode}> {
     render() {
         return <div className="subnav__stretch-bar">{this.props.children}</div>;
     }

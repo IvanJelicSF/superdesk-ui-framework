@@ -71,6 +71,7 @@ export default class Panel extends React.PureComponent<IPropsPanel> {
 // ============= Panel Header ============ //
 
 interface IPropsPanelHeader {
+    children?: React.ReactNode;
     color?: 'light' | 'darker' | 'blueGrey' | 'blueGreyDarker'; // defaults to 'light'
     title?: string;
     theme?: 'light-ui' | 'dark-ui'; // defaults to 'light
@@ -125,6 +126,7 @@ class PanelHeader extends React.PureComponent<IPropsPanelHeader> {
 // ============= Panel Content ============ //
 
 interface IPropsPanelContent {
+    children?: React.ReactNode;
     loading?: boolean;
     empty?: boolean;
     emptyTemplate?: React.ReactNode;
@@ -167,7 +169,7 @@ class PanelContentBlock extends React.PureComponent<IPropsContentBlock> {
 
 // ============= Panel Footer ============ //
 
-class PanelFooter extends React.PureComponent {
+class PanelFooter extends React.PureComponent<{children?: React.ReactNode}> {
     render() {
         return <div className="side-panel__footer side-panel__footer--button-box">{this.props.children}</div>;
     }
@@ -176,6 +178,7 @@ class PanelFooter extends React.PureComponent {
 // ============= Sliding Header Toolbar ============ //
 
 interface IPropsSlidingToolbar {
+    children?: React.ReactNode;
     right?: boolean;
     open?: boolean;
 }

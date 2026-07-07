@@ -3,6 +3,7 @@ import classNames from 'classnames';
 import {FormLabel} from './Form/FormLabel';
 
 interface IProps {
+    children?: React.ReactNode;
     orientation?: 'horizontal' | 'vertical'; // defaults to 'horizontal'
     grid?: boolean;
     align?: 'start' | 'end' | 'center' | 'inline'; // defaults to 'left'

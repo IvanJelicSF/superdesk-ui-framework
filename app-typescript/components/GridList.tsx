@@ -2,6 +2,7 @@ import * as React from 'react';
 import classNames from 'classnames';
 
 interface IProps {
+    children?: React.ReactNode;
     size?: 'x-small' | 'small' | 'medium' | 'large'; // defaults to 'small'
     margin?: '0' | '1' | '2' | '3';
     gap?: 'small' | 'medium' | 'large' | 'x-large';

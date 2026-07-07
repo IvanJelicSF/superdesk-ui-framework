@@ -1,11 +1,13 @@
 import * as React from 'react';
 import ReactDOM from 'react-dom';
+import {createRoot} from 'react-dom/client';
 import {createPopper, Instance as PopperInstance, Placement, Modifier} from '@popperjs/core';
 import {noop, throttle} from 'lodash';
 import maxSize from 'popper-max-size-modifier';
 import {getNextZIndex} from '../zIndex';
 
 interface IPropsPopupPositioner {
+    children?: React.ReactNode;
     getReferenceElement(): HTMLElement;
     placement?: Placement;
     onClose(): void;
@@ -224,13 +226,27 @@ export function showPopup(
 
     document.body.appendChild(el);
 
+    const root = createRoot(el);
+    let closed = false;
+
     const closeFn = () => {
-        ReactDOM.unmountComponentAtNode(el);
-        el.remove();
+        if (closed) {
+            return;
+        }
+
+        closed = true;
+
+        // deferred because `closeFn` may be called from within the popup itself,
+        // and React does not allow unmounting a root while it is rendering
+        setTimeout(() => {
+            root.unmount();
+            el.remove();
+        });
+
         onClose?.();
     };
 
-    ReactDOM.render(
+    root.render(
         <PopupPositioner
             getReferenceElement={() => referenceElement}
             placement={placement}
@@ -240,7 +256,6 @@ export function showPopup(
         >
             <Component closePopup={closeFn} />
         </PopupPositioner>,
-        el,
     );
 
     return {close: closeFn};

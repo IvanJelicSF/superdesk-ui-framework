@@ -6,7 +6,7 @@ import {DesignPatternsDoc} from './../pages/design-patterns/Index';
 import {HashRouter} from 'react-router-dom';
 
 import React from 'react';
-import ReactDOM from 'react-dom';
+import {createRoot} from 'react-dom/client';
 
 import app from '../../package.json';
 
@@ -141,11 +141,10 @@ docReact.$inject = [];
 function docReact() {
     return {
         link: function (scope, elem) {
-            ReactDOM.render(
+            createRoot(elem[0]).render(
                 <HashRouter>
                     <ReactDoc />
                 </HashRouter>,
-                elem[0],
             );
         },
     };
@@ -155,11 +154,10 @@ docDesignPatterns.$inject = [];
 function docDesignPatterns() {
     return {
         link: function (scope, elem) {
-            ReactDOM.render(
+            createRoot(elem[0]).render(
                 <HashRouter>
                     <DesignPatternsDoc />
                 </HashRouter>,
-                elem[0],
             );
         },
     };
@@ -169,11 +167,10 @@ docReactPlayground.$inject = ['playgrounds'];
 function docReactPlayground(playgrounds) {
     return {
         link: function (scope, elem) {
-            ReactDOM.render(
+            createRoot(elem[0]).render(
                 <HashRouter>
                     <ReactPlayground playgrounds={playgrounds.react} />
                 </HashRouter>,
-                elem[0],
             );
         },
     };
@@ -183,7 +180,7 @@ docThemePicker.$inject = [];
 function docThemePicker() {
     return {
         link: function (scope, elem) {
-            ReactDOM.render(<ReactThemePicker />, elem[0]);
+            createRoot(elem[0]).render(<ReactThemePicker />);
         },
     };
 }

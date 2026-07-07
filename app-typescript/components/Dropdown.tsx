@@ -1,5 +1,6 @@
 import * as React from 'react';
-import * as ReactDOM from 'react-dom';
+import {flushSync} from 'react-dom';
+import {createRoot, Root} from 'react-dom/client';
 import {createPopper} from '@popperjs/core';
 import {useId} from 'react-id-generator';
 import {getNextZIndex} from './../zIndex';
@@ -40,6 +41,24 @@ interface IMenu {
 }
 
 const DROPDOWN_ID_CONTAINER = 'sd-dropdown-constainer';
+
+// a single React 18 root is kept for the shared placeholder element;
+// the menu is cleared by rendering `null` instead of unmounting the root
+let placeholderRoot: Root | null = null;
+
+function getPlaceholderRoot(): Root | null {
+    const placeholder = document.getElementById(DROPDOWN_ID_CONTAINER);
+
+    if (placeholder == null) {
+        return null;
+    }
+
+    if (placeholderRoot == null) {
+        placeholderRoot = createRoot(placeholder);
+    }
+
+    return placeholderRoot;
+}
 
 export const Dropdown = ({items, header, footer, children, align, onChange, maxHeight}: IMenu) => {
     const [zIndex, setZIndex] = React.useState<number>(-1);
@@ -183,14 +202,19 @@ export const Dropdown = ({items, header, footer, children, align, onChange, maxH
     }
 
     function addInPlaceholder() {
-        const placeholder = document.getElementById(DROPDOWN_ID_CONTAINER);
         let menu = createAppendMenu();
         if (open) {
-            return ReactDOM.render(menu, placeholder);
+            // flushSync makes the menu available in the DOM before the timeouts
+            // set in `openMenu` run (popper positioning, focusing); it is wrapped
+            // in a microtask because this runs from a layout effect and React
+            // does not allow flushing while it is already rendering.
+            queueMicrotask(() => {
+                flushSync(() => {
+                    getPlaceholderRoot()?.render(menu);
+                });
+            });
         } else {
-            if (placeholder) {
-                ReactDOM.unmountComponentAtNode(placeholder);
-            }
+            getPlaceholderRoot()?.render(null);
         }
     }
 

@@ -2,6 +2,7 @@ import * as React from 'react';
 import classNames from 'classnames';
 
 interface IProps {
+    children?: React.ReactNode;
     color?: 'light' | 'darker' | 'blueGrey' | 'blueGreyDarker'; // defaults to 'light'
     theme?: 'light' | 'dark'; // defaults to 'light
     className?: string;

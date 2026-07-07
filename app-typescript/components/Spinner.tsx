@@ -1,7 +1,7 @@
 import * as React from 'react';
 import classNames from 'classnames';
 
-class LoadingOverlay extends React.PureComponent {
+class LoadingOverlay extends React.PureComponent<{children?: React.ReactNode}> {
     render() {
         return <div className="sd-loading-overlay--plain">{this.props.children}</div>;
     }

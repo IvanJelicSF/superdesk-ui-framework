@@ -12,6 +12,7 @@ interface IState {
 }
 
 interface ITab {
+    children?: React.ReactNode;
     label: string;
 }
 

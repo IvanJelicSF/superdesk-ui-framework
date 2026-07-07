@@ -21,6 +21,7 @@ class MainMenuContainer extends React.PureComponent<IPropsContainer> {
 }
 
 interface IPropsHeader {
+    children?: React.ReactNode;
     headerTitle?: string;
 }
 class MainMenuHeader extends React.PureComponent<IPropsHeader> {

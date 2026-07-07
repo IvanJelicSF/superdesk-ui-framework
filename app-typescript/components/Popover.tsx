@@ -3,6 +3,7 @@ import * as React from 'react';
 import {Positioner} from './_Positioner';
 
 interface IProps {
+    children?: React.ReactNode;
     title: string;
     triggerSelector: string; // CSS selector for an element that will be used to toggle the popover.
     displayCloseButton?: boolean; // defaults to true

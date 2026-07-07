@@ -421,7 +421,9 @@ export class TreeMenu<T> extends React.Component<IProps<T>, IState<T>> {
                                 <div className="autocomplete__filter">
                                     <button className="autocomplete__category-title">
                                         {this.props.optionTemplate
-                                            ? this.props.optionTemplate(this.state.buttonValue.value)
+                                            ? (this.props.optionTemplate(
+                                                  this.state.buttonValue.value,
+                                              ) as React.ReactNode)
                                             : this.props.getLabel(this.state.buttonValue.value)}
                                     </button>
                                 </div>

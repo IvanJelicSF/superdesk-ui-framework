@@ -23,11 +23,11 @@ export class SelectPreview<T> extends React.Component<IProps<T>> {
             <div className="tags-preview">
                 <ul className="tags-preview__tag-list">
                     {this.props.items.map((item, i: number) => {
-                        const Wrapper: React.ComponentType<{backgroundColor?: string; borderColor?: string}> = ({
-                            backgroundColor,
-                            borderColor,
-                            children,
-                        }) => {
+                        const Wrapper: React.ComponentType<{
+                            children?: React.ReactNode;
+                            backgroundColor?: string;
+                            borderColor?: string;
+                        }> = ({backgroundColor, borderColor, children}) => {
                             let classes = classNames('tags-preview__tag-item', {
                                 'tags-preview__tag-item--single-select': this.props.kind.mode === 'single-select',
                                 'tags-preview__tag-item--border':
@@ -90,7 +90,7 @@ export class SelectPreview<T> extends React.Component<IProps<T>> {
                         return (
                             <React.Fragment key={i}>
                                 {this.props.valueTemplate ? (
-                                    this.props.valueTemplate(item, Wrapper)
+                                    (this.props.valueTemplate(item, Wrapper) as React.ReactNode)
                                 ) : (
                                     <Wrapper>
                                         <span>{this.props.getLabel(item)}</span>

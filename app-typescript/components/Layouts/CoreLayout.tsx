@@ -10,6 +10,7 @@ import {
 } from '.';
 
 interface IProps {
+    children?: React.ReactNode;
     topMenu?: React.ReactNode;
     main?: React.ReactNode;
     slideInMenu?: React.ReactNode;

@@ -4,6 +4,7 @@ import {InputWrapper} from './Form';
 import {IInputWrapper} from './Form/InputWrapper';
 
 interface ISelect extends IInputWrapper {
+    children?: React.ReactNode;
     value?: string;
     onChange(newValue: string): void;
     'data-test-id'?: string;
@@ -66,6 +67,7 @@ class Select extends React.Component<ISelect> {
 }
 
 interface IOption {
+    children?: React.ReactNode;
     value?: string;
 }
 

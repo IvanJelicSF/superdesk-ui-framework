@@ -18,21 +18,21 @@ export class OverflowStackPopover<T> extends React.Component<IPopoverContentProp
             return null;
         }
 
-        const itemsToShow = showOnlyHiddenInPopover ? props.items.slice(max) : props.items;
-
         if (props.type === 'data') {
+            const itemsToShow = showOnlyHiddenInPopover ? props.items.slice(max) : props.items;
             const renderFn = props.renderHiddenItem ?? props.renderVisibleItem;
 
             return (
                 <div className="overflow-stack__popover">
                     {itemsToShow.map((data, index) => (
                         <div key={index} className="overflow-stack__popover-item">
-                            {renderFn(data as T, showOnlyHiddenInPopover ? index + max : index)}
+                            {renderFn(data, showOnlyHiddenInPopover ? index + max : index)}
                         </div>
                     ))}
                 </div>
             );
         } else {
+            const itemsToShow = showOnlyHiddenInPopover ? props.items.slice(max) : props.items;
             const renderFn = props.renderPopoverItem ?? renderHiddenItemDefault;
 
             return (

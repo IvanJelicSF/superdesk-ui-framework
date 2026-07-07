@@ -77,7 +77,7 @@ export class TreeSelectItem<T> extends React.Component<IProps<T>> {
                         }
                     >
                         {this.props.optionTemplate
-                            ? this.props.optionTemplate(this.props.option.value)
+                            ? (this.props.optionTemplate(this.props.option.value) as React.ReactNode)
                             : this.props.getLabel(this.props.option.value)}
                     </span>
 

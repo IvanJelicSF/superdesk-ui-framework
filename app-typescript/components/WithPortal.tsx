@@ -2,6 +2,7 @@ import * as React from 'react';
 import {createPortal} from 'react-dom';
 
 interface IProps {
+    children?: React.ReactNode;
     active: boolean;
     'data-test-id'?: string;
 }

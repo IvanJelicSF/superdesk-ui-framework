@@ -1,10 +1,12 @@
 import * as React from 'react';
 import {Dialog as PrimeDialog} from '@superdesk/primereact/dialog';
+import '../primereact-react18-compat';
 import classNames from 'classnames';
 import {noop} from 'lodash';
 import {getNextZIndex} from './../zIndex';
 
 interface IProps {
+    children?: React.ReactNode;
     id?: string;
     className?: string;
     theme?: 'dark' | string;

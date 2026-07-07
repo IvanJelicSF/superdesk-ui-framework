@@ -5,6 +5,7 @@ import {Icon} from '../Icon';
 import {getTextColor} from '../../helpers';
 
 interface IProps<T> {
+    children?: React.ReactNode;
     item: T;
     readOnly?: boolean;
     disabled?: boolean;

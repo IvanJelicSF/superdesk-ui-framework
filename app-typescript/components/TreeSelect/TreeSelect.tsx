@@ -57,7 +57,7 @@ interface IPropsBase<T> extends IInputWrapper {
     optionTemplate?(item: T): React.ComponentType<T> | JSX.Element;
     valueTemplate?(
         item: T,
-        Wrapper: React.ComponentType<{backgroundColor?: string}>,
+        Wrapper: React.ComponentType<{children?: React.ReactNode; backgroundColor?: string}>,
     ): React.ComponentType<T> | JSX.Element;
     onChange(e: Array<T>): void;
     clearable?: boolean;
@@ -575,7 +575,7 @@ export class TreeSelect<T> extends React.Component<IProps<T>, IState<T>> {
                         >
                             <button className="suggestion-item--btn" data-test-id="option">
                                 {this.props.optionTemplate ? (
-                                    this.props.optionTemplate(item.value)
+                                    (this.props.optionTemplate(item.value) as React.ReactNode)
                                 ) : (
                                     <span className={selectedItem ? 'suggestion-item--selected' : undefined}>
                                         {this.props.getLabel(item.value)}
@@ -672,12 +672,17 @@ export class TreeSelect<T> extends React.Component<IProps<T>, IState<T>> {
         });
     }
 
-    private renderItemContent(item: T, Wrapper: React.ComponentType<{backgroundColor?: string}>) {
+    private renderItemContent(
+        item: T,
+        Wrapper: React.ComponentType<{children?: React.ReactNode; backgroundColor?: string}>,
+    ): React.ReactNode {
         if (this.props.valueTemplate) {
-            return this.props.valueTemplate(item, Wrapper);
+            return this.props.valueTemplate(item, Wrapper) as React.ReactNode;
         }
 
-        const content = this.props.optionTemplate?.(item) ?? <span>{this.props.getLabel(item)}</span>;
+        const content = (this.props.optionTemplate?.(item) as React.ReactNode) ?? (
+            <span>{this.props.getLabel(item)}</span>
+        );
 
         return <Wrapper>{content}</Wrapper>;
     }
@@ -788,10 +793,10 @@ export class TreeSelect<T> extends React.Component<IProps<T>, IState<T>> {
 
                             <ListWrapper>
                                 {this.state.value.map((item, i: number) => {
-                                    const Wrapper: React.ComponentType<{backgroundColor?: string}> = ({
-                                        backgroundColor,
-                                        children,
-                                    }) => (
+                                    const Wrapper: React.ComponentType<{
+                                        children?: React.ReactNode;
+                                        backgroundColor?: string;
+                                    }> = ({backgroundColor, children}) => (
                                         <TreeSelectPill
                                             item={item}
                                             readOnly={this.props.readOnly}
@@ -857,6 +862,7 @@ export class TreeSelect<T> extends React.Component<IProps<T>, IState<T>> {
 
                             {this.state.value.map((item, i: number) => {
                                 const Wrapper: React.ComponentType<{
+                                    children?: React.ReactNode;
                                     backgroundColor?: string;
                                     borderColor?: string;
                                 }> = ({backgroundColor, borderColor, children}) => (
@@ -974,7 +980,9 @@ export class TreeSelect<T> extends React.Component<IProps<T>, IState<T>> {
                                 <div className="autocomplete__filter">
                                     <button className="autocomplete__category-title">
                                         {this.props.optionTemplate
-                                            ? this.props.optionTemplate(this.state.buttonValue.value)
+                                            ? (this.props.optionTemplate(
+                                                  this.state.buttonValue.value,
+                                              ) as React.ReactNode)
                                             : this.props.getLabel(this.state.buttonValue.value)}
                                     </button>
 

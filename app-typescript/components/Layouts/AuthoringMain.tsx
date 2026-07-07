@@ -17,6 +17,7 @@ export type HeaderPadding = {
 };
 
 interface IProps {
+    children?: React.ReactNode;
     toolBar?: React.ReactNode;
     authoringMain?: React.ReactNode;
     authoringHeader?: React.ReactNode;

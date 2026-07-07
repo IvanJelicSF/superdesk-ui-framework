@@ -27,6 +27,7 @@ class NotificationPanelContainer extends React.PureComponent<IPropsContainer> {
 }
 
 interface IPropsHeader {
+    children?: React.ReactNode;
     headerTitle?: string;
     onClick(): void;
 }

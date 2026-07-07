@@ -1,31 +1,32 @@
 import * as React from 'react';
 import classNames from 'classnames';
 
-class GridItemMedia extends React.PureComponent {
+class GridItemMedia extends React.PureComponent<{children?: React.ReactNode}> {
     render() {
         return <div className="sd-grid-item__media">{this.props.children}</div>;
     }
 }
 
-class GridItemContent extends React.PureComponent {
+class GridItemContent extends React.PureComponent<{children?: React.ReactNode}> {
     render() {
         return <div className="sd-grid-item__content">{this.props.children}</div>;
     }
 }
 
-class GridItemContentBlock extends React.PureComponent {
+class GridItemContentBlock extends React.PureComponent<{children?: React.ReactNode}> {
     render() {
         return <div className="sd-grid-item__content-block">{this.props.children}</div>;
     }
 }
 
-class GridItemFooter extends React.PureComponent {
+class GridItemFooter extends React.PureComponent<{children?: React.ReactNode}> {
     render() {
         return <div className="sd-grid-item__footer">{this.props.children}</div>;
     }
 }
 
 interface IPropsFooterBlock {
+    children?: React.ReactNode;
     align?: 'left' | 'right';
 }
 
@@ -42,6 +43,7 @@ class GridItemFooterBlock extends React.PureComponent<IPropsFooterBlock> {
 }
 
 interface IPropsFooterActions {
+    children?: React.ReactNode;
     autohide?: boolean;
 }
 
@@ -67,36 +69,37 @@ class GridItemTime extends React.PureComponent<IPropsTime> {
     }
 }
 
-class GridItemTitle extends React.PureComponent {
+class GridItemTitle extends React.PureComponent<{children?: React.ReactNode}> {
     render() {
         return <h4 className="sd-grid-item__title">{this.props.children}</h4>;
     }
 }
 
-class GridItemSlug extends React.PureComponent {
+class GridItemSlug extends React.PureComponent<{children?: React.ReactNode}> {
     render() {
         return <span className="sd-grid-item__slugline">{this.props.children}</span>;
     }
 }
 
-class GridItemText extends React.PureComponent {
+class GridItemText extends React.PureComponent<{children?: React.ReactNode}> {
     render() {
         return <p className="sd-grid-item--element-grow">{this.props.children}</p>;
     }
 }
 
-class GridItemTopActions extends React.PureComponent {
+class GridItemTopActions extends React.PureComponent<{children?: React.ReactNode}> {
     render() {
         return <div className="sd-grid-item__top-actions">{this.props.children}</div>;
     }
 }
-class GridItemCheckWrapper extends React.PureComponent {
+class GridItemCheckWrapper extends React.PureComponent<{children?: React.ReactNode}> {
     render() {
         return <span className="sd-grid-item__checkbox">{this.props.children}</span>;
     }
 }
 
 interface IProps {
+    children?: React.ReactNode;
     locked?: boolean;
     fetched?: boolean;
     onClick?(): void;

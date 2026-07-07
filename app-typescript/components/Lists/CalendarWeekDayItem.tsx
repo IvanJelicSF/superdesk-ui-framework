@@ -27,7 +27,7 @@ export class CalendarWeekDayItem extends React.PureComponent<IPropsItem> {
     }
 }
 
-export class WeeklyCalendarGrid extends React.PureComponent<{style?: React.CSSProperties}> {
+export class WeeklyCalendarGrid extends React.PureComponent<{children?: React.ReactNode; style?: React.CSSProperties}> {
     render() {
         return (
             <div className="calendar-user-week-row" style={this.props.style}>
@@ -37,7 +37,7 @@ export class WeeklyCalendarGrid extends React.PureComponent<{style?: React.CSSPr
     }
 }
 
-export class WeeklyCalendarGridItem extends React.PureComponent {
+export class WeeklyCalendarGridItem extends React.PureComponent<{children?: React.ReactNode}> {
     render() {
         return <div className="calendar-week-day__container">{this.props.children}</div>;
     }

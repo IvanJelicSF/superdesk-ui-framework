@@ -1,5 +1,6 @@
 import * as React from 'react';
-import * as ReactDOM from 'react-dom';
+import {flushSync} from 'react-dom';
+import {createRoot} from 'react-dom/client';
 import {MessageProp, IMessageOptions, Position} from './ToastMessage';
 import ToastWrapper from './ToastWrapper';
 
@@ -35,14 +36,19 @@ class Toasted {
             element = el;
         }
 
-        ReactDOM.render(
-            <ToastWrapper
-                ref={(ref) => {
-                    this.componentRef = ref;
-                }}
-            />,
-            element,
-        );
+        const root = createRoot(element);
+
+        // flushSync is required so that `componentRef` is available
+        // by the time `notify` accesses it.
+        flushSync(() => {
+            root.render(
+                <ToastWrapper
+                    ref={(ref) => {
+                        this.componentRef = ref;
+                    }}
+                />,
+            );
+        });
     }
 
     notify(message: MessageProp, options: Partial<IMessageOptions>): IMessageId | null {

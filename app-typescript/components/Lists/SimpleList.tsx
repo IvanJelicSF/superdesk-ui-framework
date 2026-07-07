@@ -11,6 +11,7 @@ interface IProps {
 }
 
 interface IPropsItem {
+    children?: React.ReactNode;
     stacked?: boolean;
     justify?: 'flex-start' | 'flex-end' | 'center' | 'space-between';
     gap?: 'none' | 'small' | 'medium' | 'large';

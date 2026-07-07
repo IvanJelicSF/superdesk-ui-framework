@@ -21,6 +21,7 @@ function flowToPlacement(flow: IPropsLegacy['flow']): Placement | undefined {
 }
 
 interface IPropsLegacy {
+    children?: React.ReactNode;
     text: string | undefined | null;
     flow?: 'top' | 'left' | 'right' | 'down'; // defaults to 'top'
     content?: never; // added for discriminated union support with IPropsTooltipV2
@@ -34,11 +35,13 @@ export class Tooltip extends React.PureComponent<IProps> {
             return <TooltipV2 {...this.props} />;
         } else {
             // backwards compatibility for legacy props
+            const {children} = this.props;
+
             return (
                 <TooltipV2 content={this.props.text ?? ''} placement={flowToPlacement(this.props.flow)}>
                     {({attributes}) => (
                         <div {...attributes} style={{display: 'contents'}}>
-                            {this.props.children}
+                            {children}
                         </div>
                     )}
                 </TooltipV2>

@@ -1,5 +1,5 @@
 import * as React from 'react';
-import * as ReactDOM from 'react-dom';
+import {createRoot, Root} from 'react-dom/client';
 import * as _popper from 'popper.js';
 import {PopperOptions} from 'popper.js';
 import {getNextZIndex} from '../zIndex';
@@ -109,6 +109,7 @@ class PopperWrapper extends React.Component<IPropsPopperWrapper> {
 }
 
 interface IPropsPositioner {
+    children?: React.ReactNode;
     triggerSelector: string;
     placement: PopperOptions['placement'];
     className?: string;
@@ -122,11 +123,13 @@ interface IStatePositioner {
 export class Positioner extends React.Component<IPropsPositioner, IStatePositioner> {
     elementForPositioner: HTMLDivElement;
     triggerElement: HTMLElement;
+    rootForPositioner: Root;
 
     constructor(props: IPropsPositioner) {
         super(props);
 
         this.elementForPositioner = document.body.appendChild(document.createElement('div'));
+        this.rootForPositioner = createRoot(this.elementForPositioner);
         this.triggerElement = document.createElement('div'); // avoid setting to null
 
         this.state = {
@@ -160,7 +163,13 @@ export class Positioner extends React.Component<IPropsPositioner, IStatePosition
 
     componentWillUnmount() {
         this.elementForPositioner.remove();
-        ReactDOM.unmountComponentAtNode(this.elementForPositioner);
+
+        // deferred because React does not allow unmounting a root
+        // synchronously while another render is in progress
+        setTimeout(() => {
+            this.rootForPositioner.unmount();
+        });
+
         this.triggerElement.removeEventListener('click', this.toggleDropdown);
     }
 
@@ -200,7 +209,7 @@ export class Positioner extends React.Component<IPropsPositioner, IStatePosition
 
     componentDidUpdate() {
         if (this.state.open === true) {
-            ReactDOM.render(
+            this.rootForPositioner.render(
                 <PopperWrapper
                     {...this.props}
                     handleCloseOthers={this.handleCloseOthers}
@@ -210,10 +219,9 @@ export class Positioner extends React.Component<IPropsPositioner, IStatePosition
                         this.setState({open: false});
                     }}
                 />,
-                this.elementForPositioner,
             );
         } else {
-            ReactDOM.unmountComponentAtNode(this.elementForPositioner);
+            this.rootForPositioner.render(null);
         }
     }
 

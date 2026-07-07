@@ -1,25 +1,25 @@
 import * as React from 'react';
 import classNames from 'classnames';
 
-class BoxedListMedia extends React.PureComponent {
+class BoxedListMedia extends React.PureComponent<{children?: React.ReactNode}> {
     render() {
         return <div className="boxed-list__item-media">{this.props.children}</div>;
     }
 }
 
-class BoxedListContent extends React.PureComponent {
+class BoxedListContent extends React.PureComponent<{children?: React.ReactNode}> {
     render() {
         return <div className="boxed-list__item-content">{this.props.children}</div>;
     }
 }
 
-class BoxedListContentRow extends React.PureComponent {
+class BoxedListContentRow extends React.PureComponent<{children?: React.ReactNode}> {
     render() {
         return <div className="boxed-list__item-content-row">{this.props.children}</div>;
     }
 }
 
-class BoxedListFooter extends React.PureComponent {
+class BoxedListFooter extends React.PureComponent<{children?: React.ReactNode}> {
     render() {
         return <div className="boxed-list__item-footer">{this.props.children}</div>;
     }

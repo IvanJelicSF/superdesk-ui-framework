@@ -3325,9 +3325,7 @@ export class TestGround extends React.Component<{}, IState> {
                                 width="medium"
                                 inlineLabel
                                 labelHidden
-                            >
-                                With TreeSelect
-                            </TreeSelect>
+                            />
                         </SearchBar>
 
                         <hr />

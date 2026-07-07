@@ -24,7 +24,7 @@ class Prop extends React.PureComponent<IProps> {
     }
 }
 
-class PropsList extends React.PureComponent {
+class PropsList extends React.PureComponent<{children?: React.ReactNode}> {
     render() {
         return (
             <table className="table">

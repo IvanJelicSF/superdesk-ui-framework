@@ -51,7 +51,10 @@ export class AvatarGroup extends React.PureComponent<IPropsAvatarGroup> {
         })();
         const itemsOverLimit = items.length - max;
 
-        const PlusButtonWrapper: React.ComponentType<{onToggle(event: HTMLElement): void}> = ({children, onToggle}) => {
+        const PlusButtonWrapper: React.ComponentType<{
+            children?: React.ReactNode;
+            onToggle(event: HTMLElement): void;
+        }> = ({children, onToggle}) => {
             if (this.props.onClick == null) {
                 return (
                     <button

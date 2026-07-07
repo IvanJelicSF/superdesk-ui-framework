@@ -3,6 +3,7 @@ import classNames from 'classnames';
 import {Icon} from './Icon';
 
 interface IProps {
+    children?: React.ReactNode;
     type?: 'primary' | 'success' | 'warning' | 'alert' | 'highlight' | 'sd-green';
     style?: 'filled' | 'hollow'; // defaults to 'filled'
     size?: 'normal' | 'small'; // defaults to 'normal'

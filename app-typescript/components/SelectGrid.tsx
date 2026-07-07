@@ -1,6 +1,7 @@
 import * as React from 'react';
 import nextId from 'react-id-generator';
 import {OverlayPanel} from '@superdesk/primereact/overlaypanel';
+import '../primereact-react18-compat';
 import {Loader} from './Loader';
 
 /**
