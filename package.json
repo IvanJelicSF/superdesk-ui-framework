@@ -29,6 +29,7 @@
         "lint": "tsc -p tsconfig.json --noEmit && npx prettier . --check && eslint --parser=@typescript-eslint/parser app && tslint -c tslint.json 'app-typescript/**/*.{ts,tsx}' && npm run playground-lint && npm run unit-test",
         "lint-fix": "tsc -p tsconfig.json --noEmit && tslint --fix -c tslint.json 'app-typescript/**/*.{ts,tsx}'",
         "prepublishOnly": "npm run build",
+        "prepare": "webpack --config tasks/webpack.prod.js && tsc",
         "unit-test": "mocha",
         "debug-unit-tests": "mocha --inspect-brk",
         "storybook": "storybook dev -p 6006",
